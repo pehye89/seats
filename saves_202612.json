@@ -1,0 +1,464 @@
+{
+  "ver": 3,
+  "title": "중 강 당",
+  "perRow": 5,
+  "sec": {
+    "front": 16,
+    "back": 8
+  },
+  "cluster": true,
+  "unions": [
+    {
+      "id": "u1",
+      "name": "청년회1",
+      "color": "#EBB3B3",
+      "cl": true
+    },
+    {
+      "id": "u2",
+      "name": "청년회2",
+      "color": "#EBC39B",
+      "cl": true
+    },
+    {
+      "id": "u3",
+      "name": "청년회3",
+      "color": "#A1C9D2",
+      "cl": true
+    },
+    {
+      "id": "u4",
+      "name": "대학부",
+      "color": "#C1DCC6",
+      "cl": true
+    },
+    {
+      "id": "u5",
+      "name": "청년회4",
+      "color": "#EBE1A6",
+      "cl": true
+    },
+    {
+      "id": "u6",
+      "name": "봉사부서",
+      "color": "#DC9BD5",
+      "cl": true
+    },
+    {
+      "id": "u7",
+      "name": "회장단",
+      "color": "#BAD7CF",
+      "cl": true
+    }
+  ],
+  "depts": [
+    {
+      "id": "dtf0p5le",
+      "name": "전도인",
+      "union": "u7",
+      "people": 10,
+      "span": 1
+    },
+    {
+      "id": "dlvnw1vr",
+      "name": "회장단",
+      "union": "u7",
+      "people": 15,
+      "span": 1
+    },
+    {
+      "id": "dobxenb3",
+      "name": "충성부",
+      "union": "u2",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dev7ncpe",
+      "name": "지혜부",
+      "union": "u2",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dieje3fs",
+      "name": "영광부",
+      "union": "u2",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dunkuo88",
+      "name": "순종부",
+      "union": "u4",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "db0n1q4q",
+      "name": "온유부",
+      "union": "u4",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "di3d1jmn",
+      "name": "은총부",
+      "union": "u4",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dv5icjcq",
+      "name": "화평부",
+      "union": "u4",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dydmaq9j",
+      "name": "감사부",
+      "union": "u4",
+      "people": 30,
+      "span": 1
+    },
+    {
+      "id": "dgrgq417",
+      "name": "은혜부",
+      "union": "u4",
+      "people": 30,
+      "span": 1
+    },
+    {
+      "id": "dn818wm1",
+      "name": "믿음부",
+      "union": "u1",
+      "people": 30,
+      "span": 1
+    },
+    {
+      "id": "df39xvey",
+      "name": "소망부",
+      "union": "u1",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dbod1d0e",
+      "name": "사랑부",
+      "union": "u1",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dnqfl39j",
+      "name": "진리부",
+      "union": "u1",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "d41z4tgv",
+      "name": "총무부",
+      "union": "u6",
+      "people": 30,
+      "span": 2
+    },
+    {
+      "id": "ddn6relt",
+      "name": "친교부",
+      "union": "u6",
+      "people": 15,
+      "span": 1
+    },
+    {
+      "id": "dk4njoxk",
+      "name": "선행부",
+      "union": "u3",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "d9cyxd2j",
+      "name": "성결부",
+      "union": "u3",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dhbluh11",
+      "name": "겸손부",
+      "union": "u3",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dgn8lvkj",
+      "name": "경건부",
+      "union": "u3",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dceb0hut",
+      "name": "양선부",
+      "union": "u5",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dc1g586m",
+      "name": "총명부",
+      "union": "u5",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "d3ugfpsb",
+      "name": "열매부",
+      "union": "u5",
+      "people": 25,
+      "span": 1
+    },
+    {
+      "id": "dmec94nc",
+      "name": "평강부",
+      "union": "u5",
+      "people": 25,
+      "span": 1
+    }
+  ],
+  "layouts": [
+    {
+      "id": "dkexa3as",
+      "name": "동계수련회를 위한 모두회",
+      "place": {
+        "dtf0p5le": {
+          "p": {
+            "sec": "front",
+            "col": 0,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": true
+        },
+        "dlvnw1vr": {
+          "p": {
+            "sec": "front",
+            "col": 0,
+            "row": 2
+          },
+          "mr": 3,
+          "fx": true
+        },
+        "dobxenb3": {
+          "p": {
+            "sec": "front",
+            "col": 1,
+            "row": 5
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dev7ncpe": {
+          "p": {
+            "sec": "front",
+            "col": 2,
+            "row": 5
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dieje3fs": {
+          "p": {
+            "sec": "front",
+            "col": 3,
+            "row": 5
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dunkuo88": {
+          "p": {
+            "sec": "front",
+            "col": 5,
+            "row": 11
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "db0n1q4q": {
+          "p": {
+            "sec": "front",
+            "col": 4,
+            "row": 11
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "di3d1jmn": {
+          "p": {
+            "sec": "front",
+            "col": 4,
+            "row": 6
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dv5icjcq": {
+          "p": {
+            "sec": "front",
+            "col": 5,
+            "row": 6
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dydmaq9j": {
+          "p": {
+            "sec": "front",
+            "col": 5,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dgrgq417": {
+          "p": {
+            "sec": "front",
+            "col": 4,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dn818wm1": {
+          "p": {
+            "sec": "front",
+            "col": 0,
+            "row": 5
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "df39xvey": {
+          "p": {
+            "sec": "front",
+            "col": 1,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dbod1d0e": {
+          "p": {
+            "sec": "front",
+            "col": 2,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dnqfl39j": {
+          "p": {
+            "sec": "front",
+            "col": 3,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "d41z4tgv": {
+          "p": {
+            "sec": "back",
+            "col": 2,
+            "row": 5
+          },
+          "mr": 0,
+          "fx": true
+        },
+        "ddn6relt": {
+          "p": {
+            "sec": "back",
+            "col": 4,
+            "row": 5
+          },
+          "mr": 0,
+          "fx": true
+        },
+        "dk4njoxk": {
+          "p": {
+            "sec": "front",
+            "col": 0,
+            "row": 11
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "d9cyxd2j": {
+          "p": {
+            "sec": "front",
+            "col": 1,
+            "row": 10
+          },
+          "mr": 6,
+          "fx": false
+        },
+        "dhbluh11": {
+          "p": {
+            "sec": "front",
+            "col": 2,
+            "row": 10
+          },
+          "mr": 6,
+          "fx": false
+        },
+        "dgn8lvkj": {
+          "p": {
+            "sec": "front",
+            "col": 3,
+            "row": 10
+          },
+          "mr": 6,
+          "fx": false
+        },
+        "dceb0hut": {
+          "p": {
+            "sec": "back",
+            "col": 2,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dc1g586m": {
+          "p": {
+            "sec": "back",
+            "col": 3,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "d3ugfpsb": {
+          "p": {
+            "sec": "back",
+            "col": 4,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        },
+        "dmec94nc": {
+          "p": {
+            "sec": "back",
+            "col": 5,
+            "row": 0
+          },
+          "mr": 0,
+          "fx": false
+        }
+      }
+    }
+  ]
+}
