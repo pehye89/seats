@@ -202,6 +202,23 @@ textarea.field{height:110px;padding:12px;font-size:12px;resize:vertical;font-fam
 .pop .auto button{border:0;background:var(--sunk);border-radius:999px;height:28px;padding:0 12px;font-size:12px;font-weight:600}
 .drow .rows.man{color:var(--info);font-weight:600}
 .drow .rows.over{color:var(--warn);font-weight:700}
+.modal-bg{position:fixed;inset:0;z-index:40;background:rgba(15,23,42,.38);display:flex;align-items:flex-start;justify-content:center;padding:calc(56px + env(safe-area-inset-top,0px)) 16px 24px;overflow:auto}
+.modal{width:min(520px,100%);background:var(--card);border-radius:24px;box-shadow:0 24px 60px rgba(15,23,42,.25);padding:24px 26px 22px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mhead h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em}
+.msub{margin:4px 0 18px;color:var(--muted);font-size:13.5px}
+.mfield{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.mfield label{font-size:13px;font-weight:600;color:var(--muted)}
+.mfield .field{height:42px;font-size:14.5px;background:var(--sunk)}
+.mfield small{font-size:12px;color:var(--faint);line-height:1.55}
+.mfield small a{color:var(--info);font-weight:600}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.faint{color:var(--faint);font-weight:400}
+.mfiles{background:var(--sunk);border-radius:14px;padding:10px 14px;font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.7;overflow-wrap:anywhere}
+.mfiles b{color:var(--fg);font-weight:600}
+.mstatus{margin:12px 0 0;font-size:13px;min-height:20px;color:var(--muted);overflow-wrap:anywhere}
+.mstatus.ok{color:var(--ok)}.mstatus.err{color:var(--warn)}
+.mstatus a{color:var(--info);font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ink-fg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .confirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--warn);margin-top:12px}
@@ -362,6 +379,7 @@ textarea.field{height:110px;padding:12px;font-size:12px;resize:vertical;font-fam
     </nav>
     <span class="sp"></span>
     <div class="tools">
+      <button class="pill" id="ghBtn" title="GitHub 저장소에 저장하거나 불러오기"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V3M5 5.5 8 2.5l3 3"/><path d="M3.5 9.5a3 3 0 0 0 .5 6h8a3 3 0 0 0 .5-6"/></svg>GitHub</button>
       <button class="pill" id="saveImg"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7"/><path d="M2.5 11.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"/></svg>이미지로 저장</button>
       <button class="round" id="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3 2 6l3 3"/><path d="M2 6h7.5a4 4 0 0 1 0 8H7"/></svg></button>
       <button class="round" id="redo" title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 3 3 3-3 3"/><path d="M14 6H6.5a4 4 0 0 0 0 8H9"/></svg></button>
@@ -421,14 +439,31 @@ textarea.field{height:110px;padding:12px;font-size:12px;resize:vertical;font-fam
         </div>
       </div>
       <div class="card scard">
-        <div class="sh"><h3>백업</h3><span class="ssum">이 브라우저에 자동 저장돼요. 다른 기기로 옮길 때 사용하세요.</span></div>
-        <div class="row2" style="margin-top:0"><button class="pill" id="copyJson">데이터 복사</button><label class="pill" style="cursor:pointer">파일 열기<input type="file" id="fileIn" accept=".json,application/json" hidden></label><span class="sp"></span><button class="pill" id="resetAll">처음 상태로</button></div>
+        <div class="sh"><h3>백업</h3><span class="ssum">이 브라우저에 자동 저장돼요. 데이터 파일(.json)은 [파일 열기]로 다시 불러올 수 있어요.</span></div>
+        <div class="row2" style="margin-top:0"><button class="pill" id="saveJson">데이터 파일 저장</button><button class="pill" id="copyJson">데이터 복사</button><label class="pill" style="cursor:pointer">파일 열기<input type="file" id="fileIn" accept=".json,application/json" hidden></label><span class="sp"></span><button class="pill" id="resetAll">처음 상태로</button></div>
         <textarea class="field" id="jsonIn" placeholder="복사한 데이터를 여기에 붙여넣고 [적용]을 누르세요" aria-label="백업 데이터"></textarea>
         <div class="row2"><button class="dark" id="applyJson" style="height:38px">적용</button></div>
         <div id="resetConfirm" hidden class="confirm">모든 설정과 배치도를 지우고 PPT 기준으로 돌아갈까요? <button class="dark" id="resetYes" style="height:36px">초기화</button><button class="pill" id="resetNo" style="height:36px">취소</button></div>
       </div>
     </div>
   </section>
+</div>
+<div class="modal-bg" id="ghModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ghTitle">
+    <div class="mhead"><h2 id="ghTitle">GitHub에 저장</h2><button class="ib" id="ghClose" aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <p class="msub">부서·연합 설정과 모든 배치도를 내 저장소에 한 번의 커밋으로 올려요.</p>
+    <div class="mfield"><label for="ghRepo">저장소</label><input class="field" id="ghRepo" placeholder="내아이디/저장소이름" autocomplete="off" spellcheck="false"></div>
+    <div class="mgrid">
+      <div class="mfield"><label for="ghBranch">브랜치</label><input class="field" id="ghBranch" placeholder="main" autocomplete="off" spellcheck="false"></div>
+      <div class="mfield"><label for="ghDir">폴더</label><input class="field" id="ghDir" placeholder="seating" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div class="mfield"><label for="ghToken">액세스 토큰</label><input class="field" id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+      <small>GitHub › Settings › Developer settings › Fine-grained tokens에서 이 저장소만 고르고 <b>Contents: Read and write</b> 권한으로 만드세요. 공개 저장소에서 불러오기만 할 땐 비워 둬도 돼요. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">토큰 만들기</a></small></div>
+    <label class="check" style="margin:2px 0 14px"><input type="checkbox" id="ghRemember">이 브라우저에 토큰 기억 <span class="faint">(공용 PC에서는 끄세요)</span></label>
+    <div class="mfiles" id="ghFiles"></div>
+    <div class="row2"><button class="dark" id="ghSave">GitHub에 저장</button><button class="pill" id="ghLoad">GitHub에서 불러오기</button></div>
+    <p class="mstatus" id="ghStatus" aria-live="polite"></p>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1195,6 +1230,7 @@ VS.addEventListener('click',e=>{
   if(b.id==='bulkBtn'){bulkOpen=!bulkOpen;renderSetup();if(bulkOpen){$('#bulkText').value=bulkTextFromState();$('#bulkText').focus()}return}
   if(b.id==='bulkClose'){bulkOpen=false;renderSetup();return}
   if(b.id==='bulkApply'){applyBulk($('#bulkText').value);return}
+  if(b.id==='saveJson'){saveFile('자리배치 데이터.json',new Blob([dataJson()],{type:'application/json'}),'데이터 파일을 저장했어요');return}
   if(b.id==='copyJson'){const txt=snap();const ta=$('#jsonIn');const fb=()=>{ta.value=txt;ta.select();toast('아래 칸의 내용을 복사하세요')};
     try{navigator.clipboard.writeText(txt).then(()=>toast('백업 데이터를 복사했어요'),fb)}catch(err){fb()}return}
   if(b.id==='applyJson'){importJson($('#jsonIn').value);return}
@@ -1279,38 +1315,175 @@ function drawPlan(c,L,ox,oy,FONT,title){
 }
 async function fontsReady(FONT){try{await Promise.all([document.fonts.load(`700 18px ${FONT}`,'가나다부'),document.fonts.ready])}catch(e){}}
 const FONT='"Inter","Noto Sans KR","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+async function planBlob(L){
+  await fontsReady(FONT);const {PW,PH}=planSize(),SC=2;
+  const cv=document.createElement('canvas');cv.width=PW*SC;cv.height=(PH+XP.TITLE)*SC;const c=cv.getContext('2d');c.scale(SC,SC);
+  c.fillStyle='#fff';c.fillRect(0,0,PW,PH+XP.TITLE);drawPlan(c,L,0,XP.TITLE-10,FONT,L.name);
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+async function compareBlob(list){
+  await fontsReady(FONT);const {PW,PH}=planSize(),SC=list.length>2?1.5:2;
+  const cols=list.length===1?1:list.length===4?2:Math.min(3,list.length),rowsN=Math.ceil(list.length/cols),cellH=PH+XP.TITLE;
+  const cv=document.createElement('canvas');cv.width=Math.round(PW*cols*SC);cv.height=Math.round(cellH*rowsN*SC);const c=cv.getContext('2d');c.scale(SC,SC);
+  c.fillStyle='#fff';c.fillRect(0,0,PW*cols,cellH*rowsN);
+  list.forEach((L,i)=>drawPlan(c,L,(i%cols)*PW,Math.floor(i/cols)*cellH+XP.TITLE-10,FONT,L.name));
+  c.fillStyle='#e4e8ef';for(let i=1;i<cols;i++)c.fillRect(i*PW,24,1,cellH*rowsN-48);
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
 async function exportImage(){
   const btn=$('#saveImg');btn.disabled=true;
-  try{await fontsReady(FONT);syncOut();const L=curL();const {PW,PH}=planSize(),SC=2;
-    const cv=document.createElement('canvas');cv.width=PW*SC;cv.height=(PH+XP.TITLE)*SC;const c=cv.getContext('2d');c.scale(SC,SC);
-    c.fillStyle='#fff';c.fillRect(0,0,PW,PH+XP.TITLE);drawPlan(c,L,0,XP.TITLE-10,FONT,L.name);
-    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await saveFile(`${L.name} 자리배치.png`,blob)}
+  try{syncOut();const L=curL();await saveFile(`${L.name} 자리배치.png`,await planBlob(L),'이미지를 저장했어요')}
   finally{btn.disabled=false}
 }
 async function exportCompare(){
   const shown=S.layouts.filter(L=>!cmpOff.has(L.id));if(!shown.length)return;
   const btn=$('#cmpSave');btn&&(btn.disabled=true);
-  try{await fontsReady(FONT);syncOut();const {PW,PH}=planSize(),SC=shown.length>2?1.5:2;
-    const cols=shown.length===1?1:shown.length===4?2:Math.min(3,shown.length),rowsN=Math.ceil(shown.length/cols),cellH=PH+XP.TITLE;
-    const cv=document.createElement('canvas');cv.width=Math.round(PW*cols*SC);cv.height=Math.round(cellH*rowsN*SC);const c=cv.getContext('2d');c.scale(SC,SC);
-    c.fillStyle='#fff';c.fillRect(0,0,PW*cols,cellH*rowsN);
-    shown.forEach((L,i)=>drawPlan(c,L,(i%cols)*PW,Math.floor(i/cols)*cellH+XP.TITLE-10,FONT,L.name));
-    c.fillStyle='#e4e8ef';for(let i=1;i<cols;i++)c.fillRect(i*PW,24,1,cellH*rowsN-48);
-    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await saveFile(`배치도 비교 (${shown.map(L=>L.name).join(', ')}).png`,blob)}
+  try{syncOut();await saveFile(`배치도 비교 (${shown.map(L=>L.name).join(', ')}).png`,await compareBlob(shown),'이미지를 저장했어요')}
   finally{btn&&(btn.disabled=false)}
 }
-async function saveFile(filename,blob){
+const dataJson=()=>{syncOut();return JSON.stringify(S,(k,v)=>['pos','manualRows','fixed'].includes(k)?undefined:v,2)};
+async function saveFile(filename,blob,msg='저장했어요'){
   let dl=null;
   try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(e){}
   if(dl){
-    try{await dl.save({filename,data:blob});toast('이미지를 저장했어요')}
+    try{await dl.save({filename,data:blob});toast(msg)}
     catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='rate_limited'){toast('잠시 후 다시 눌러 주세요');return}toast('이 화면에서는 저장할 수 없어요')}
     return;
   }
   const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
-  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();toast('이미지를 저장했어요');
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();toast(msg);
 }
 $('#saveImg').onclick=exportImage;
+
+/* ---------- GitHub 저장 / 불러오기 ---------- */
+const GH_KEY='seat-gh';let ghMemToken='';
+function ghLoadCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GH_KEY)||'{}')}catch(e){}return c}
+function ghSaveCfg(){
+  const c={repo:$('#ghRepo').value.trim(),branch:$('#ghBranch').value.trim(),dir:$('#ghDir').value.trim(),remember:$('#ghRemember').checked};
+  ghMemToken=$('#ghToken').value.trim();if(c.remember)c.token=ghMemToken;
+  try{localStorage.setItem(GH_KEY,JSON.stringify(c))}catch(e){}
+  return{...c,token:ghMemToken,branch:c.branch||'main',dir:(c.dir||'seating').replace(/^\/+|\/+$/g,'')};
+}
+const safeName=n=>n.replace(/[\\/:*?"<>|#%]/g,'_').trim()||'배치도';
+function ghFileList(dir){
+  return [`${dir}/seating-data.json`,...S.layouts.map(L=>`${dir}/${safeName(L.name)}.png`),`${dir}/비교.png`,`${dir}/README.md`];
+}
+function ghRenderFiles(){
+  const dir=($('#ghDir').value.trim()||'seating').replace(/^\/+|\/+$/g,'');
+  $('#ghFiles').innerHTML=`<b>저장되는 파일</b><br><b>${esc(dir)}/seating-data.json</b> 불러오기용 데이터 · `+S.layouts.map(L=>esc(safeName(L.name))+'.png').join(' · ')+` · 비교.png · README.md`;
+}
+function ghOpen(){
+  const c=ghLoadCfg();
+  $('#ghRepo').value=c.repo||'';$('#ghBranch').value=c.branch||'';$('#ghDir').value=c.dir||'';
+  $('#ghToken').value=c.token||ghMemToken||'';$('#ghRemember').checked=!!c.remember;
+  ghStatus('');ghRenderFiles();$('#ghModal').hidden=false;ghLock(false);
+  setTimeout(()=>($('#ghRepo').value?$('#ghSave'):$('#ghRepo')).focus());
+  // some hosts (e.g. the Claude preview) block outside connections: check before asking for a token
+  fetch('https://api.github.com/zen',{cache:'no-store'}).catch(()=>{ghLock(true);ghStatus('이 화면에서는 GitHub에 연결할 수 없어요. GitHub Pages에 올린 페이지나 내려받은 파일(index.html)에서 사용하세요. 지금은 <b>기본 설정 › 백업 › 데이터 파일 저장</b>과 <b>이미지로 저장</b>을 쓸 수 있어요.','err')});
+}
+function ghLock(on){['#ghRepo','#ghBranch','#ghDir','#ghToken','#ghRemember','#ghSave','#ghLoad'].forEach(q=>$(q).disabled=on)}
+function ghClose(){ghSaveCfgQuiet();$('#ghModal').hidden=true}
+function ghSaveCfgQuiet(){try{ghSaveCfg()}catch(e){}}
+function ghStatus(html,kind){const el=$('#ghStatus');el.className='mstatus'+(kind?' '+kind:'');el.innerHTML=html}
+async function gh(cfg,method,path,body){
+  let r;
+  try{r=await fetch('https://api.github.com'+path,{method,cache:'no-store',headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(cfg.token?{Authorization:'Bearer '+cfg.token}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})}
+  catch(e){const err=new Error('offline');err.offline=true;throw err}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const err=new Error((j&&j.message)||('HTTP '+r.status));err.status=r.status;throw err}
+  return j;
+}
+function ghErrText(e,cfg){
+  if(e.offline)return 'GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요. Claude 미리보기 화면에서는 외부 연결이 막혀 있으니, GitHub Pages에 올린 페이지나 내려받은 파일에서 사용하세요.';
+  if(e.status===401)return '토큰이 맞지 않아요. 토큰을 다시 확인해 주세요.';
+  if(e.status===403)return '권한이 없어요. 토큰에 이 저장소의 <b>Contents: Read and write</b> 권한이 있는지 확인해 주세요.';
+  if(e.status===404)return `<b>${esc(cfg.repo)}</b> 저장소를 찾을 수 없어요. 이름이 맞는지, 비공개 저장소라면 토큰에 이 저장소가 포함됐는지 확인해 주세요.`;
+  if(e.status===422)return '저장 내용이 올바르지 않다고 해요: '+esc(e.message);
+  return '문제가 생겼어요: '+esc(e.message);
+}
+const b64utf8=str=>{const bytes=new TextEncoder().encode(str);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)};
+async function b64blob(blob){const bytes=new Uint8Array(await blob.arrayBuffer());let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)}
+const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
+function stamp(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`}
+function validCfg(cfg,needToken){
+  if(!/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)){ghStatus('저장소를 <b>아이디/저장소이름</b> 형식으로 적어 주세요.','err');$('#ghRepo').focus();return false}
+  if(needToken&&!cfg.token){ghStatus('저장하려면 액세스 토큰이 필요해요.','err');$('#ghToken').focus();return false}
+  return true;
+}
+async function ghBranchHead(cfg,R){
+  try{return(await gh(cfg,'GET',`${R}/git/ref/heads/${encPath(cfg.branch)}`)).object.sha}
+  catch(e){
+    if(e.status!==404&&e.status!==409)throw e;
+    const repo=await gh(cfg,'GET',R); // throws 404 if the repo itself is missing
+    let def=null;try{def=(await gh(cfg,'GET',`${R}/git/ref/heads/${encPath(repo.default_branch)}`)).object.sha}catch(e2){if(e2.status!==404&&e2.status!==409)throw e2}
+    if(!def){ // empty repository: make the first commit through the contents API
+      await gh(cfg,'PUT',`${R}/contents/${encPath(cfg.dir)}/README.md`,{message:'자리배치 폴더 만들기',content:b64utf8('# 자리배치\n'),branch:cfg.branch});
+      return(await gh(cfg,'GET',`${R}/git/ref/heads/${encPath(cfg.branch)}`)).object.sha;
+    }
+    await gh(cfg,'POST',`${R}/git/refs`,{ref:'refs/heads/'+cfg.branch,sha:def});
+    return def;
+  }
+}
+async function ghSave(){
+  const cfg=ghSaveCfg();if(!validCfg(cfg,true))return;
+  const btns=[$('#ghSave'),$('#ghLoad')];btns.forEach(b=>b.disabled=true);
+  const R=`/repos/${cfg.repo}`,dir=cfg.dir;
+  try{
+    ghStatus('이미지를 만드는 중…');
+    syncOut();
+    const files=[{path:`${dir}/seating-data.json`,text:dataJson()+'\n'}];
+    for(const L of S.layouts)files.push({path:`${dir}/${safeName(L.name)}.png`,blob:await planBlob(L)});
+    files.push({path:`${dir}/비교.png`,blob:await compareBlob(S.layouts)});
+    const when=stamp(),tot=S.depts.reduce((s,d)=>s+(+d.people||0),0);
+    const img=n=>`![${n}](${encodeURIComponent(n)}.png)`;
+    files.push({path:`${dir}/README.md`,text:`# ${S.title.replace(/\s+/g,'')} 자리배치\n\n마지막 저장: ${when}  \n연합 ${S.unions.length}개 · 부서 ${S.depts.length}개 · 실제 인원 ${tot}명 · 한 칸 ${S.perRow}명\n\n`+
+      `\`seating-data.json\`을 내려받아 자리배치 프로그램의 **기본 설정 › 백업 › 파일 열기**로 불러오거나, 프로그램의 **GitHub › GitHub에서 불러오기**를 누르세요.\n\n## 비교\n\n${img('비교')}\n\n`+
+      S.layouts.map(L=>`## ${L.name}\n\n${img(safeName(L.name))}\n`).join('\n')});
+    ghStatus('저장소 확인 중…');
+    const head=await ghBranchHead(cfg,R);
+    const baseTree=(await gh(cfg,'GET',`${R}/git/commits/${head}`)).tree.sha;
+    const tree=[];let n=0;
+    for(const f of files){
+      ghStatus(`파일 올리는 중… ${++n}/${files.length}`);
+      const blob=await gh(cfg,'POST',`${R}/git/blobs`,{content:f.blob?await b64blob(f.blob):b64utf8(f.text),encoding:'base64'});
+      tree.push({path:f.path,mode:'100644',type:'blob',sha:blob.sha});
+    }
+    // remove images of 배치도 that were renamed or deleted since the last save
+    try{const old=await gh(cfg,'GET',`${R}/git/trees/${baseTree}?recursive=1`);const keep=new Set(files.map(f=>f.path));
+      (old.tree||[]).forEach(t=>{if(t.type==='blob'&&t.path.startsWith(dir+'/')&&t.path.endsWith('.png')&&!t.path.slice(dir.length+1).includes('/')&&!keep.has(t.path))tree.push({path:t.path,mode:'100644',type:'blob',sha:null})})}catch(e){}
+    ghStatus('커밋 만드는 중…');
+    const nt=await gh(cfg,'POST',`${R}/git/trees`,{base_tree:baseTree,tree});
+    const cm=await gh(cfg,'POST',`${R}/git/commits`,{message:`자리배치 저장 (${S.layouts.map(L=>L.name).join(', ')}) · ${when}`,tree:nt.sha,parents:[head]});
+    await gh(cfg,'PATCH',`${R}/git/refs/heads/${encPath(cfg.branch)}`,{sha:cm.sha});
+    const url=`https://github.com/${cfg.repo}/tree/${encPath(cfg.branch)}/${encPath(dir)}`;
+    ghStatus(`저장했어요 · ${when} · <a href="${url}" target="_blank" rel="noopener">저장소에서 보기</a>`,'ok');toast('GitHub에 저장했어요');
+  }catch(e){ghStatus(ghErrText(e,cfg),'err')}
+  finally{btns.forEach(b=>b.disabled=false)}
+}
+async function ghLoad(){
+  const cfg=ghSaveCfg();if(!validCfg(cfg,false))return;
+  const btns=[$('#ghSave'),$('#ghLoad')];btns.forEach(b=>b.disabled=true);
+  try{
+    ghStatus('불러오는 중…');
+    const f=await gh(cfg,'GET',`/repos/${cfg.repo}/contents/${encPath(cfg.dir)}/seating-data.json?ref=${encodeURIComponent(cfg.branch)}`);
+    let txt;
+    if(f.content){const bin=atob(f.content.replace(/\s/g,''));txt=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+    else{const raw=await gh(cfg,'GET',`/repos/${cfg.repo}/git/blobs/${f.sha}`);const bin=atob(raw.content.replace(/\s/g,''));txt=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+    const s=JSON.parse(txt);if(!s.depts||!s.unions)throw Object.assign(new Error('bad'),{bad:true});
+    commit(()=>{S=migrate(s);syncIn()});
+    ghStatus(`불러왔어요 · 배치도 ${S.layouts.length}개 · 부서 ${S.depts.length}개 · 되돌리기로 이전 상태로 돌아갈 수 있어요`,'ok');toast('GitHub에서 불러왔어요');
+  }catch(e){
+    if(e.bad||e instanceof SyntaxError)ghStatus('seating-data.json 내용을 읽을 수 없어요.','err');
+    else if(e.status===404&&!e.offline)ghStatus(`<b>${esc(cfg.repo)}</b>의 <b>${esc(cfg.dir)}/seating-data.json</b>을 찾을 수 없어요. 저장소·브랜치·폴더를 확인하거나 먼저 저장해 주세요.`,'err');
+    else ghStatus(ghErrText(e,cfg),'err');
+  }finally{btns.forEach(b=>b.disabled=false)}
+}
+$('#ghBtn').onclick=ghOpen;$('#ghClose').onclick=ghClose;
+$('#ghSave').onclick=ghSave;$('#ghLoad').onclick=ghLoad;
+$('#ghDir').addEventListener('input',ghRenderFiles);
+$('#ghModal').addEventListener('pointerdown',e=>{if(e.target.id==='ghModal')ghClose()});
+$('#ghModal').addEventListener('keydown',e=>{if(e.key==='Escape')ghClose();if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox])'))ghSave()});
+$('#ghRemember').addEventListener('change',ghSaveCfgQuiet);
 
 /* ---------- map events ---------- */
 $('#hall').addEventListener('pointerdown',e=>{
