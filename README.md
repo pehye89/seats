@@ -8,22 +8,29 @@
 2. 저장소 **Settings › Pages**에서 *Deploy from a branch*, 브랜치 `main`, 폴더 `/ (root)`를 고르고 저장합니다.
 3. 잠시 뒤 `https://<내아이디>.github.io/<저장소이름>/` 주소로 열 수 있어요.
 
-> 무료 계정에서는 GitHub Pages를 쓰려면 저장소가 공개여야 해요. 그러면 같은 저장소에 저장한 부서 인원과 배치도도 누구나 볼 수 있어요. 공개가 곤란하면 페이지용 공개 저장소와 데이터용 비공개 저장소를 따로 만들고, 프로그램에는 비공개 저장소를 적으세요.
+> 무료 계정에서는 GitHub Pages를 쓰려면 저장소가 공개여야 해요. 그러면 같은 저장소에 저장한 부서 인원과 배치도도 누구나 볼 수 있어요. 공개가 곤란하면 `pehye89/seats`는 비공개로 두고, 페이지(`index.html`)는 다른 공개 저장소에 올리세요.
 
 ## 어느 PC에서나 이어서 작업하기 (GitHub 동기화)
 
-부서·연합 설정과 모든 배치도 정보를 저장소의 JSON 파일 하나(`seating-data.json`)에 저장해요. 이미지는 저장하지 않아요.
+부서·연합 설정과 모든 배치도 정보를 아래 위치에 JSON 파일로 저장해요. 이미지는 저장하지 않아요. 위치는 프로그램에 고정돼 있어요.
+
+| 저장소 | 브랜치 | 파일 |
+| --- | --- | --- |
+| `pehye89/seats` | `seats` | `saves_YYYYMM.json` (예: `saves_202612.json`) |
+
+- 파일은 달마다 새로 만들어져요. 이번 달 파일이 아직 없으면 가장 최근 달 파일을 불러와 이어서 작업하고, 처음 바꿀 때 이번 달 파일이 생겨요.
+- `seats` 브랜치가 없으면 처음 저장할 때 만들어져요.
 
 ### 처음 PC에서
 
 1. 오른쪽 위 **GitHub 연결** 버튼을 누릅니다.
-2. 저장소(`내아이디/seating`), 브랜치(`main`), 파일(`seating-data.json`), 액세스 토큰을 넣고 **이 PC에 토큰 기억**과 **자동 동기화**를 켭니다.
+2. 액세스 토큰을 넣고 **이 PC에 토큰 기억**과 **자동 동기화**를 켭니다.
 3. **지금 저장**을 누릅니다.
 
 ### 다른 PC에서
 
 1. 같은 페이지(GitHub Pages 주소)를 엽니다.
-2. **GitHub 연결**에서 같은 저장소와 토큰을 넣고 **GitHub에서 불러오기**를 누릅니다.
+2. **GitHub 연결**에서 토큰을 넣고 **GitHub에서 불러오기**를 누릅니다.
 
 ### 그다음부터
 
@@ -36,7 +43,7 @@
 ### 토큰 만들기
 
 1. GitHub › **Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token**
-2. *Repository access*에서 **Only select repositories**를 고르고 저장할 저장소 하나만 선택
+2. *Repository access*에서 **Only select repositories**를 고르고 `pehye89/seats` 선택
 3. *Permissions › Repository permissions*에서 **Contents**를 **Read and write**로
 4. 만든 토큰을 프로그램의 *액세스 토큰* 칸에 붙여넣기
 
@@ -44,6 +51,6 @@
 
 ## 그 밖의 저장 방법
 
-- **기본 설정 › 백업 › 데이터 파일 저장:** `seating-data.json`과 같은 형식의 파일을 내 컴퓨터에 저장
+- **기본 설정 › 백업 › 데이터 파일 저장:** 저장소 파일과 같은 형식의 `.json` 파일을 내 컴퓨터에 저장
 - **이미지로 저장 / 비교 이미지 저장:** PNG를 내 컴퓨터에 저장
-- **파일로 불러오기:** 저장소의 `seating-data.json`이나 백업 파일을 **기본 설정 › 백업 › 파일 열기**로 열기
+- **파일로 불러오기:** 저장소의 `saves_YYYYMM.json`이나 백업 파일을 **기본 설정 › 백업 › 파일 열기**로 열기
