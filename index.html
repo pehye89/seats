@@ -219,6 +219,14 @@ textarea.field{height:110px;padding:12px;font-size:12px;resize:vertical;font-fam
 .mstatus{margin:12px 0 0;font-size:13px;min-height:20px;color:var(--muted);overflow-wrap:anywhere}
 .mstatus.ok{color:var(--ok)}.mstatus.err{color:var(--warn)}
 .mstatus a{color:var(--info);font-weight:600}
+.mstatus .row2{margin-top:10px}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+#ghBtn[data-s="saved"] .sdot{background:var(--ok)}
+#ghBtn[data-s="pending"] .sdot,#ghBtn[data-s="saving"] .sdot{background:var(--info)}
+#ghBtn[data-s="saving"] .sdot{animation:pulse 1s ease-in-out infinite}
+#ghBtn[data-s="error"] .sdot,#ghBtn[data-s="conflict"] .sdot{background:var(--warn)}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){#ghBtn .sdot{animation:none}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ink-fg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .confirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--warn);margin-top:12px}
@@ -379,7 +387,7 @@ textarea.field{height:110px;padding:12px;font-size:12px;resize:vertical;font-fam
     </nav>
     <span class="sp"></span>
     <div class="tools">
-      <button class="pill" id="ghBtn" title="GitHub 저장소에 저장하거나 불러오기"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V3M5 5.5 8 2.5l3 3"/><path d="M3.5 9.5a3 3 0 0 0 .5 6h8a3 3 0 0 0 .5-6"/></svg>GitHub</button>
+      <button class="pill" id="ghBtn" title="GitHub에 저장해 어느 PC에서나 이어서 작업"><i class="sdot" id="ghDot"></i><span id="ghLabel">GitHub 연결</span></button>
       <button class="pill" id="saveImg"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7"/><path d="M2.5 11.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"/></svg>이미지로 저장</button>
       <button class="round" id="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3 2 6l3 3"/><path d="M2 6h7.5a4 4 0 0 1 0 8H7"/></svg></button>
       <button class="round" id="redo" title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 3 3 3-3 3"/><path d="M14 6H6.5a4 4 0 0 0 0 8H9"/></svg></button>
@@ -450,19 +458,19 @@ textarea.field{height:110px;padding:12px;font-size:12px;resize:vertical;font-fam
 </div>
 <div class="modal-bg" id="ghModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ghTitle">
-    <div class="mhead"><h2 id="ghTitle">GitHub에 저장</h2><button class="ib" id="ghClose" aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
-    <p class="msub">부서·연합 설정과 모든 배치도를 내 저장소에 한 번의 커밋으로 올려요.</p>
+    <div class="mhead"><h2 id="ghTitle">GitHub 저장</h2><button class="ib" id="ghClose" aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <p class="msub">부서·연합 설정과 배치도 정보를 내 저장소의 파일 하나에 저장해요. 다른 PC에서는 같은 저장소를 적고 <b>[GitHub에서 불러오기]</b>를 누르면 이어서 작업할 수 있어요.</p>
     <div class="mfield"><label for="ghRepo">저장소</label><input class="field" id="ghRepo" placeholder="내아이디/저장소이름" autocomplete="off" spellcheck="false"></div>
     <div class="mgrid">
       <div class="mfield"><label for="ghBranch">브랜치</label><input class="field" id="ghBranch" placeholder="main" autocomplete="off" spellcheck="false"></div>
-      <div class="mfield"><label for="ghDir">폴더</label><input class="field" id="ghDir" placeholder="seating" autocomplete="off" spellcheck="false"></div>
+      <div class="mfield"><label for="ghPath">파일</label><input class="field" id="ghPath" placeholder="seating-data.json" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="mfield"><label for="ghToken">액세스 토큰</label><input class="field" id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
-      <small>GitHub › Settings › Developer settings › Fine-grained tokens에서 이 저장소만 고르고 <b>Contents: Read and write</b> 권한으로 만드세요. 공개 저장소에서 불러오기만 할 땐 비워 둬도 돼요. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">토큰 만들기</a></small></div>
-    <label class="check" style="margin:2px 0 14px"><input type="checkbox" id="ghRemember">이 브라우저에 토큰 기억 <span class="faint">(공용 PC에서는 끄세요)</span></label>
-    <div class="mfiles" id="ghFiles"></div>
-    <div class="row2"><button class="dark" id="ghSave">GitHub에 저장</button><button class="pill" id="ghLoad">GitHub에서 불러오기</button></div>
-    <p class="mstatus" id="ghStatus" aria-live="polite"></p>
+      <small>GitHub › Settings › Developer settings › Fine-grained tokens에서 이 저장소만 고르고 <b>Contents: Read and write</b> 권한으로 만드세요. PC마다 한 번 넣으면 돼요. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">토큰 만들기</a></small></div>
+    <label class="check" style="margin:2px 0 8px"><input type="checkbox" id="ghRemember">이 PC에 토큰 기억 <span class="faint">(공용 PC에서는 끄세요)</span></label>
+    <label class="check" style="margin:0 0 16px"><input type="checkbox" id="ghAuto">자동 동기화 <span class="faint">· 바꾸면 몇 초 뒤 저장, 열 때 최신 내용 불러오기</span></label>
+    <div class="row2"><button class="dark" id="ghSave">지금 저장</button><button class="pill" id="ghLoad">GitHub에서 불러오기</button><span class="sp"></span><button class="pill" id="ghOff" hidden>연결 끊기</button></div>
+    <div class="mstatus" id="ghStatus" aria-live="polite"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -530,7 +538,7 @@ function syncOut(){
   for(const d of S.depts)place[d.id]={p:d.pos?{sec:d.pos.sec,col:d.pos.col,row:d.pos.row}:null,mr:d.manualRows||0,fx:!!d.fixed};
   L.place=place;
 }
-function save(){syncOut();try{localStorage.setItem('seat-v1',JSON.stringify(S))}catch(e){}}
+function save(){syncOut();try{localStorage.setItem('seat-v1',JSON.stringify(S))}catch(e){}if(typeof ghOnChange==='function')ghOnChange()}
 function load(){try{const t=localStorage.getItem('seat-v1');if(t){const s=JSON.parse(t);if(s&&s.depts&&s.unions)return migrate(s)}}catch(e){}return null}
 function snap(){syncOut();return JSON.stringify(S)}
 function commit(fn,prev){hist.push(prev||snap());if(hist.length>80)hist.shift();redoStack=[];fn&&fn();save();render()}
@@ -1341,7 +1349,7 @@ async function exportCompare(){
   try{syncOut();await saveFile(`배치도 비교 (${shown.map(L=>L.name).join(', ')}).png`,await compareBlob(shown),'이미지를 저장했어요')}
   finally{btn&&(btn.disabled=false)}
 }
-const dataJson=()=>{syncOut();return JSON.stringify(S,(k,v)=>['pos','manualRows','fixed'].includes(k)?undefined:v,2)};
+const dataJson=()=>{syncOut();return JSON.stringify(S,(k,v)=>['pos','manualRows','fixed','active'].includes(k)?undefined:v,2)};
 async function saveFile(filename,blob,msg='저장했어요'){
   let dl=null;
   try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(e){}
@@ -1355,135 +1363,163 @@ async function saveFile(filename,blob,msg='저장했어요'){
 }
 $('#saveImg').onclick=exportImage;
 
-/* ---------- GitHub 저장 / 불러오기 ---------- */
-const GH_KEY='seat-gh';let ghMemToken='';
-function ghLoadCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GH_KEY)||'{}')}catch(e){}return c}
-function ghSaveCfg(){
-  const c={repo:$('#ghRepo').value.trim(),branch:$('#ghBranch').value.trim(),dir:$('#ghDir').value.trim(),remember:$('#ghRemember').checked};
+/* ---------- GitHub 동기화: 정보(JSON)만 저장해 어느 PC에서나 이어서 작업 ----------
+   cfg (이 PC):   repo, branch, path, auto, remember, token?
+   sync (이 PC):  sha = 마지막으로 본 GitHub 파일 버전, pushed = 그때의 내용, dirty = 아직 못 올린 변경 */
+const GH_KEY='seat-gh',GHS_KEY='seat-gh-sync';let ghMemToken='',ghTimer=null,ghBusy=false,ghAgain=false,ghApplying=false,ghLastPull=0,ghReach=null,ghReady=false;
+let gs={state:'off',at:'',msg:''};
+function ghCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GH_KEY)||'{}')}catch(e){}
+  const path=(c.path||(c.dir?c.dir.replace(/^\/+|\/+$/g,'')+'/seating-data.json':'')||'seating-data.json').replace(/^\/+/,'');
+  return{repo:c.repo||'',branch:c.branch||'main',path,auto:c.auto!==false,remember:!!c.remember,token:c.token||ghMemToken||''}}
+function ghSync(){try{return JSON.parse(localStorage.getItem(GHS_KEY)||'{}')}catch(e){return{}}}
+function ghSetSync(o){try{localStorage.setItem(GHS_KEY,JSON.stringify({...ghSync(),...o}))}catch(e){}}
+const ghOn=c=>/^[\w.-]+\/[\w.-]+$/.test(c.repo);
+function ghStoreForm(){
+  const old=ghCfg();
+  const c={repo:$('#ghRepo').value.trim(),branch:$('#ghBranch').value.trim()||'main',path:($('#ghPath').value.trim()||'seating-data.json').replace(/^\/+/,''),auto:$('#ghAuto').checked,remember:$('#ghRemember').checked};
   ghMemToken=$('#ghToken').value.trim();if(c.remember)c.token=ghMemToken;
+  if(old.repo!==c.repo||old.branch!==c.branch||old.path!==c.path)try{localStorage.removeItem(GHS_KEY)}catch(e){} // different file: forget its version
   try{localStorage.setItem(GH_KEY,JSON.stringify(c))}catch(e){}
-  return{...c,token:ghMemToken,branch:c.branch||'main',dir:(c.dir||'seating').replace(/^\/+|\/+$/g,'')};
+  return{...c,token:ghMemToken};
 }
-const safeName=n=>n.replace(/[\\/:*?"<>|#%]/g,'_').trim()||'배치도';
-function ghFileList(dir){
-  return [`${dir}/seating-data.json`,...S.layouts.map(L=>`${dir}/${safeName(L.name)}.png`),`${dir}/비교.png`,`${dir}/README.md`];
+function ghShow(state,msg){
+  gs={state,msg:msg||'',at:gs.at};
+  const btn=$('#ghBtn'),lb={off:'GitHub 연결',saved:'저장됨'+(gs.at?' '+gs.at:''),pending:'저장 대기',saving:'저장 중…',loading:'불러오는 중…',error:'저장 안 됨',conflict:'확인 필요',ready:'GitHub'}[state]||'GitHub';
+  btn.dataset.s=state==='loading'?'saving':state;$('#ghLabel').textContent=lb;
+  if(!$('#ghModal').hidden&&msg!==undefined)ghStatus(msg,state==='error'||state==='conflict'?'err':state==='saved'?'ok':'');
 }
-function ghRenderFiles(){
-  const dir=($('#ghDir').value.trim()||'seating').replace(/^\/+|\/+$/g,'');
-  $('#ghFiles').innerHTML=`<b>저장되는 파일</b><br><b>${esc(dir)}/seating-data.json</b> 불러오기용 데이터 · `+S.layouts.map(L=>esc(safeName(L.name))+'.png').join(' · ')+` · 비교.png · README.md`;
-}
-function ghOpen(){
-  const c=ghLoadCfg();
-  $('#ghRepo').value=c.repo||'';$('#ghBranch').value=c.branch||'';$('#ghDir').value=c.dir||'';
-  $('#ghToken').value=c.token||ghMemToken||'';$('#ghRemember').checked=!!c.remember;
-  ghStatus('');ghRenderFiles();$('#ghModal').hidden=false;ghLock(false);
-  setTimeout(()=>($('#ghRepo').value?$('#ghSave'):$('#ghRepo')).focus());
-  // some hosts (e.g. the Claude preview) block outside connections: check before asking for a token
-  fetch('https://api.github.com/zen',{cache:'no-store'}).catch(()=>{ghLock(true);ghStatus('이 화면에서는 GitHub에 연결할 수 없어요. GitHub Pages에 올린 페이지나 내려받은 파일(index.html)에서 사용하세요. 지금은 <b>기본 설정 › 백업 › 데이터 파일 저장</b>과 <b>이미지로 저장</b>을 쓸 수 있어요.','err')});
-}
-function ghLock(on){['#ghRepo','#ghBranch','#ghDir','#ghToken','#ghRemember','#ghSave','#ghLoad'].forEach(q=>$(q).disabled=on)}
-function ghClose(){ghSaveCfgQuiet();$('#ghModal').hidden=true}
-function ghSaveCfgQuiet(){try{ghSaveCfg()}catch(e){}}
 function ghStatus(html,kind){const el=$('#ghStatus');el.className='mstatus'+(kind?' '+kind:'');el.innerHTML=html}
 async function gh(cfg,method,path,body){
   let r;
   try{r=await fetch('https://api.github.com'+path,{method,cache:'no-store',headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(cfg.token?{Authorization:'Bearer '+cfg.token}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})}
-  catch(e){const err=new Error('offline');err.offline=true;throw err}
+  catch(e){throw Object.assign(new Error('offline'),{offline:true})}
   let j=null;try{j=await r.json()}catch(e){}
-  if(!r.ok){const err=new Error((j&&j.message)||('HTTP '+r.status));err.status=r.status;throw err}
+  if(!r.ok)throw Object.assign(new Error((j&&j.message)||('HTTP '+r.status)),{status:r.status});
   return j;
 }
 function ghErrText(e,cfg){
-  if(e.offline)return 'GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요. Claude 미리보기 화면에서는 외부 연결이 막혀 있으니, GitHub Pages에 올린 페이지나 내려받은 파일에서 사용하세요.';
+  if(e.offline)return 'GitHub에 연결하지 못했어요. 인터넷이 연결되면 다음 변경 때 다시 저장해요.';
   if(e.status===401)return '토큰이 맞지 않아요. 토큰을 다시 확인해 주세요.';
   if(e.status===403)return '권한이 없어요. 토큰에 이 저장소의 <b>Contents: Read and write</b> 권한이 있는지 확인해 주세요.';
-  if(e.status===404)return `<b>${esc(cfg.repo)}</b> 저장소를 찾을 수 없어요. 이름이 맞는지, 비공개 저장소라면 토큰에 이 저장소가 포함됐는지 확인해 주세요.`;
-  if(e.status===422)return '저장 내용이 올바르지 않다고 해요: '+esc(e.message);
+  if(e.status===404)return `<b>${esc(cfg.repo)}</b> 저장소나 <b>${esc(cfg.branch)}</b> 브랜치를 찾을 수 없어요. 비공개 저장소라면 토큰에 이 저장소가 포함됐는지 확인해 주세요.`;
   return '문제가 생겼어요: '+esc(e.message);
 }
 const b64utf8=str=>{const bytes=new TextEncoder().encode(str);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)};
-async function b64blob(blob){const bytes=new Uint8Array(await blob.arrayBuffer());let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)}
+const utf8b64=b=>{const bin=atob(b.replace(/\s/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))};
 const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
+const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function stamp(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`}
-function validCfg(cfg,needToken){
-  if(!/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)){ghStatus('저장소를 <b>아이디/저장소이름</b> 형식으로 적어 주세요.','err');$('#ghRepo').focus();return false}
+async function ghRemote(cfg){ // → {sha,text} or null when the file doesn't exist yet
+  try{const f=await gh(cfg,'GET',`/repos/${cfg.repo}/contents/${encPath(cfg.path)}?ref=${encodeURIComponent(cfg.branch)}`);
+    if(f.content)return{sha:f.sha,text:utf8b64(f.content)};
+    const raw=await gh(cfg,'GET',`/repos/${cfg.repo}/git/blobs/${f.sha}`);return{sha:f.sha,text:utf8b64(raw.content)};
+  }catch(e){if(e.status===404){await gh(cfg,'GET',`/repos/${cfg.repo}`);return null}throw e} // 404 on the repo itself rethrows
+}
+async function ghEnsureBranch(cfg){
+  const R=`/repos/${cfg.repo}`;
+  try{await gh(cfg,'GET',`${R}/git/ref/heads/${encPath(cfg.branch)}`);return}catch(e){if(e.status!==404&&e.status!==409)throw e}
+  const repo=await gh(cfg,'GET',R);
+  try{const d=await gh(cfg,'GET',`${R}/git/ref/heads/${encPath(repo.default_branch)}`);await gh(cfg,'POST',`${R}/git/refs`,{ref:'refs/heads/'+cfg.branch,sha:d.object.sha})}
+  catch(e){if(e.status!==404&&e.status!==409)throw e} // empty repository: the first save creates the branch
+}
+/* apply GitHub's data on this PC */
+function ghApply(remote){
+  const s=JSON.parse(remote.text);if(!s.depts||!s.unions||!Array.isArray(s.layouts))throw new SyntaxError('bad');
+  const keepActive=curL()&&curL().name;
+  ghApplying=true;try{commit(()=>{S=migrate(s);const L=S.layouts.find(l=>l.name===keepActive);S.active=(L||S.layouts[0]).id;syncIn()})}finally{ghApplying=false}
+  ghSetSync({sha:remote.sha,pushed:dataJson(),dirty:false});
+}
+async function ghPull(opts={}){
+  const cfg=ghCfg();if(!ghOn(cfg))return;
+  ghShow('loading');
+  try{ghReady=true;
+    const r=await ghRemote(cfg);ghLastPull=Date.now();
+    if(!r){gs.at='';ghShow('ready',opts.manual?'GitHub에 아직 저장된 정보가 없어요. [지금 저장]을 누르면 만들어져요.':'');return}
+    const sy=ghSync();
+    if(!opts.manual&&r.sha===sy.sha){gs.at=gs.at||hhmm();ghShow('saved','');return}
+    ghApply(r);gs.at=hhmm();
+    ghShow('saved',`GitHub에서 불러왔어요 · 배치도 ${S.layouts.length}개 · 부서 ${S.depts.length}개${opts.manual?' · 되돌리기로 이전 상태로 돌아갈 수 있어요':''}`);
+    if(!opts.manual)toast('GitHub의 최신 내용을 불러왔어요');
+  }catch(e){if(e instanceof SyntaxError)ghShow('error','GitHub의 파일 내용을 읽을 수 없어요.');else ghShow('error',ghErrText(e,cfg))}
+}
+async function ghPush(opts={}){
+  const cfg=ghCfg();if(!ghOn(cfg))return;
+  if(!cfg.token){ghShow('error','저장하려면 이 PC에서 액세스 토큰을 한 번 넣어 주세요.');return}
+  if(ghBusy){ghAgain=true;return}
+  ghBusy=true;ghReady=true;clearTimeout(ghTimer);ghShow('saving');
+  const json=dataJson(),sy=ghSync();
+  try{
+    if(!opts.force&&json===sy.pushed&&sy.sha){ghSetSync({dirty:false});gs.at=gs.at||hhmm();ghShow('saved','변경된 내용이 없어요.');return}
+    let sha=sy.sha;
+    if(opts.force){const r=await ghRemote(cfg);sha=r?r.sha:undefined}
+    else if(!sha){const r=await ghRemote(cfg);if(r){ // a file is already there and this PC has never seen it
+      if(r.text.trim()===json.trim()){ghSetSync({sha:r.sha,pushed:json,dirty:false});gs.at=hhmm();ghShow('saved','');return}
+      ghConflict();return}}
+    await ghEnsureBranch(cfg);
+    const res=await gh(cfg,'PUT',`/repos/${cfg.repo}/contents/${encPath(cfg.path)}`,{message:`자리배치 저장 · ${stamp()}`,content:b64utf8(json+'\n'),branch:cfg.branch,...(sha?{sha}:{})});
+    const now=dataJson();
+    ghSetSync({sha:res.content.sha,pushed:json,dirty:now!==json});gs.at=hhmm();
+    ghShow('saved',`저장했어요 · ${stamp()} · <a href="https://github.com/${cfg.repo}/blob/${encPath(cfg.branch)}/${encPath(cfg.path)}" target="_blank" rel="noopener">GitHub에서 보기</a>`);
+    if(now!==json)ghAgain=true;
+  }catch(e){
+    if(e.status===409||(e.status===422&&/sha/i.test(e.message)))ghConflict();
+    else{ghSetSync({dirty:true});ghShow('error',ghErrText(e,cfg))}
+  }finally{ghBusy=false;if(ghAgain){ghAgain=false;ghSchedule(1500)}}
+}
+function ghConflict(){
+  ghSetSync({dirty:true});
+  ghShow('conflict','다른 PC에서 GitHub의 내용이 바뀌었어요. 어느 쪽을 남길까요?<div class="row2"><button class="dark" id="ghTakeRemote" style="height:36px">GitHub 내용 불러오기</button><button class="pill" id="ghTakeLocal" style="height:36px">이 PC 내용으로 덮어쓰기</button></div>');
+  if($('#ghModal').hidden)toast('다른 PC에서 바뀐 내용이 있어요. 오른쪽 위 GitHub 버튼을 눌러 확인해 주세요');
+}
+function ghSchedule(ms){clearTimeout(ghTimer);ghTimer=setTimeout(()=>ghPush(),ms)}
+function ghOnChange(){
+  if(ghApplying||!ghReady)return;const cfg=ghCfg();if(!ghOn(cfg)||!cfg.auto||ghReach===false)return;
+  if(gs.state==='conflict')return;
+  const json=dataJson(),sy=ghSync();if(json===sy.pushed)return;
+  ghSetSync({dirty:true});ghShow('pending');ghSchedule(4000);
+}
+function ghStart(){ // on page open
+  const cfg=ghCfg();if(!ghOn(cfg)){ghShow('off');return}
+  fetch('https://api.github.com/zen',{cache:'no-store'}).then(()=>{ghReach=true;
+    if(!cfg.auto){ghShow('ready');return}
+    ghSync().dirty?ghPush():ghPull();
+  },()=>{ghReach=false;ghShow('ready')});
+}
+document.addEventListener('visibilitychange',()=>{ // came back to this tab: pick up changes made on another PC
+  const cfg=ghCfg();if(document.visibilityState!=='visible'||!ghOn(cfg)||!cfg.auto||!ghReach)return;
+  if(Date.now()-ghLastPull<60000||ghBusy||gs.state==='conflict')return;
+  ghSync().dirty?ghPush():ghPull();
+});
+window.addEventListener('online',()=>{if(ghSync().dirty&&ghCfg().auto&&ghReach!==false)ghSchedule(1000)});
+function ghOpen(){
+  const c=ghCfg();
+  $('#ghRepo').value=c.repo;$('#ghBranch').value=ghOn(c)?c.branch:'';$('#ghPath').value=ghOn(c)?c.path:'';
+  $('#ghToken').value=c.token;$('#ghRemember').checked=c.remember;$('#ghAuto').checked=c.auto;$('#ghOff').hidden=!ghOn(c);
+  $('#ghModal').hidden=false;ghLock(false);
+  if(gs.state==='conflict')ghShow('conflict',gs.msg);else ghStatus(gs.msg||(ghOn(c)?'':'한 번 연결해 두면 이 PC에서 바꾼 내용이 GitHub에 저장되고, 다른 PC에서 열 때 그대로 불러와요.'),gs.state==='error'?'err':gs.state==='saved'?'ok':'');
+  setTimeout(()=>($('#ghRepo').value?$('#ghSave'):$('#ghRepo')).focus());
+  fetch('https://api.github.com/zen',{cache:'no-store'}).then(()=>{ghReach=true},()=>{ghReach=false;ghLock(true);ghStatus('이 화면에서는 GitHub에 연결할 수 없어요. GitHub Pages에 올린 페이지나 내려받은 index.html에서 사용하세요. 지금은 <b>기본 설정 › 백업 › 데이터 파일 저장</b>으로 파일을 옮길 수 있어요.','err')});
+}
+function ghLock(on){['#ghRepo','#ghBranch','#ghPath','#ghToken','#ghRemember','#ghAuto','#ghSave','#ghLoad'].forEach(q=>$(q).disabled=on)}
+function ghClose(){if(!$('#ghRepo').disabled)ghStoreForm();$('#ghModal').hidden=true;const c=ghCfg();if(!ghOn(c))ghShow('off')}
+function ghFormOk(cfg,needToken){
+  if(!ghOn(cfg)){ghStatus('저장소를 <b>아이디/저장소이름</b> 형식으로 적어 주세요.','err');$('#ghRepo').focus();return false}
   if(needToken&&!cfg.token){ghStatus('저장하려면 액세스 토큰이 필요해요.','err');$('#ghToken').focus();return false}
   return true;
 }
-async function ghBranchHead(cfg,R){
-  try{return(await gh(cfg,'GET',`${R}/git/ref/heads/${encPath(cfg.branch)}`)).object.sha}
-  catch(e){
-    if(e.status!==404&&e.status!==409)throw e;
-    const repo=await gh(cfg,'GET',R); // throws 404 if the repo itself is missing
-    let def=null;try{def=(await gh(cfg,'GET',`${R}/git/ref/heads/${encPath(repo.default_branch)}`)).object.sha}catch(e2){if(e2.status!==404&&e2.status!==409)throw e2}
-    if(!def){ // empty repository: make the first commit through the contents API
-      await gh(cfg,'PUT',`${R}/contents/${encPath(cfg.dir)}/README.md`,{message:'자리배치 폴더 만들기',content:b64utf8('# 자리배치\n'),branch:cfg.branch});
-      return(await gh(cfg,'GET',`${R}/git/ref/heads/${encPath(cfg.branch)}`)).object.sha;
-    }
-    await gh(cfg,'POST',`${R}/git/refs`,{ref:'refs/heads/'+cfg.branch,sha:def});
-    return def;
-  }
-}
-async function ghSave(){
-  const cfg=ghSaveCfg();if(!validCfg(cfg,true))return;
-  const btns=[$('#ghSave'),$('#ghLoad')];btns.forEach(b=>b.disabled=true);
-  const R=`/repos/${cfg.repo}`,dir=cfg.dir;
-  try{
-    ghStatus('이미지를 만드는 중…');
-    syncOut();
-    const files=[{path:`${dir}/seating-data.json`,text:dataJson()+'\n'}];
-    for(const L of S.layouts)files.push({path:`${dir}/${safeName(L.name)}.png`,blob:await planBlob(L)});
-    files.push({path:`${dir}/비교.png`,blob:await compareBlob(S.layouts)});
-    const when=stamp(),tot=S.depts.reduce((s,d)=>s+(+d.people||0),0);
-    const img=n=>`![${n}](${encodeURIComponent(n)}.png)`;
-    files.push({path:`${dir}/README.md`,text:`# ${S.title.replace(/\s+/g,'')} 자리배치\n\n마지막 저장: ${when}  \n연합 ${S.unions.length}개 · 부서 ${S.depts.length}개 · 실제 인원 ${tot}명 · 한 칸 ${S.perRow}명\n\n`+
-      `\`seating-data.json\`을 내려받아 자리배치 프로그램의 **기본 설정 › 백업 › 파일 열기**로 불러오거나, 프로그램의 **GitHub › GitHub에서 불러오기**를 누르세요.\n\n## 비교\n\n${img('비교')}\n\n`+
-      S.layouts.map(L=>`## ${L.name}\n\n${img(safeName(L.name))}\n`).join('\n')});
-    ghStatus('저장소 확인 중…');
-    const head=await ghBranchHead(cfg,R);
-    const baseTree=(await gh(cfg,'GET',`${R}/git/commits/${head}`)).tree.sha;
-    const tree=[];let n=0;
-    for(const f of files){
-      ghStatus(`파일 올리는 중… ${++n}/${files.length}`);
-      const blob=await gh(cfg,'POST',`${R}/git/blobs`,{content:f.blob?await b64blob(f.blob):b64utf8(f.text),encoding:'base64'});
-      tree.push({path:f.path,mode:'100644',type:'blob',sha:blob.sha});
-    }
-    // remove images of 배치도 that were renamed or deleted since the last save
-    try{const old=await gh(cfg,'GET',`${R}/git/trees/${baseTree}?recursive=1`);const keep=new Set(files.map(f=>f.path));
-      (old.tree||[]).forEach(t=>{if(t.type==='blob'&&t.path.startsWith(dir+'/')&&t.path.endsWith('.png')&&!t.path.slice(dir.length+1).includes('/')&&!keep.has(t.path))tree.push({path:t.path,mode:'100644',type:'blob',sha:null})})}catch(e){}
-    ghStatus('커밋 만드는 중…');
-    const nt=await gh(cfg,'POST',`${R}/git/trees`,{base_tree:baseTree,tree});
-    const cm=await gh(cfg,'POST',`${R}/git/commits`,{message:`자리배치 저장 (${S.layouts.map(L=>L.name).join(', ')}) · ${when}`,tree:nt.sha,parents:[head]});
-    await gh(cfg,'PATCH',`${R}/git/refs/heads/${encPath(cfg.branch)}`,{sha:cm.sha});
-    const url=`https://github.com/${cfg.repo}/tree/${encPath(cfg.branch)}/${encPath(dir)}`;
-    ghStatus(`저장했어요 · ${when} · <a href="${url}" target="_blank" rel="noopener">저장소에서 보기</a>`,'ok');toast('GitHub에 저장했어요');
-  }catch(e){ghStatus(ghErrText(e,cfg),'err')}
-  finally{btns.forEach(b=>b.disabled=false)}
-}
-async function ghLoad(){
-  const cfg=ghSaveCfg();if(!validCfg(cfg,false))return;
-  const btns=[$('#ghSave'),$('#ghLoad')];btns.forEach(b=>b.disabled=true);
-  try{
-    ghStatus('불러오는 중…');
-    const f=await gh(cfg,'GET',`/repos/${cfg.repo}/contents/${encPath(cfg.dir)}/seating-data.json?ref=${encodeURIComponent(cfg.branch)}`);
-    let txt;
-    if(f.content){const bin=atob(f.content.replace(/\s/g,''));txt=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
-    else{const raw=await gh(cfg,'GET',`/repos/${cfg.repo}/git/blobs/${f.sha}`);const bin=atob(raw.content.replace(/\s/g,''));txt=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
-    const s=JSON.parse(txt);if(!s.depts||!s.unions)throw Object.assign(new Error('bad'),{bad:true});
-    commit(()=>{S=migrate(s);syncIn()});
-    ghStatus(`불러왔어요 · 배치도 ${S.layouts.length}개 · 부서 ${S.depts.length}개 · 되돌리기로 이전 상태로 돌아갈 수 있어요`,'ok');toast('GitHub에서 불러왔어요');
-  }catch(e){
-    if(e.bad||e instanceof SyntaxError)ghStatus('seating-data.json 내용을 읽을 수 없어요.','err');
-    else if(e.status===404&&!e.offline)ghStatus(`<b>${esc(cfg.repo)}</b>의 <b>${esc(cfg.dir)}/seating-data.json</b>을 찾을 수 없어요. 저장소·브랜치·폴더를 확인하거나 먼저 저장해 주세요.`,'err');
-    else ghStatus(ghErrText(e,cfg),'err');
-  }finally{btns.forEach(b=>b.disabled=false)}
-}
 $('#ghBtn').onclick=ghOpen;$('#ghClose').onclick=ghClose;
-$('#ghSave').onclick=ghSave;$('#ghLoad').onclick=ghLoad;
-$('#ghDir').addEventListener('input',ghRenderFiles);
+$('#ghSave').onclick=()=>{const c=ghStoreForm();if(ghFormOk(c,true)){$('#ghOff').hidden=false;ghPush({manual:true})}};
+$('#ghLoad').onclick=()=>{const c=ghStoreForm();if(ghFormOk(c,false)){$('#ghOff').hidden=false;ghPull({manual:true})}};
+$('#ghOff').onclick=()=>{try{localStorage.removeItem(GH_KEY);localStorage.removeItem(GHS_KEY)}catch(e){}ghMemToken='';clearTimeout(ghTimer);
+  ['#ghRepo','#ghBranch','#ghPath','#ghToken'].forEach(q=>$(q).value='');$('#ghRemember').checked=false;$('#ghAuto').checked=true;$('#ghOff').hidden=true;
+  gs.at='';ghShow('off','연결을 끊었어요. 이 PC의 작업 내용은 그대로 남아 있어요.')};
+$('#ghStatus').addEventListener('click',e=>{
+  if(e.target.id==='ghTakeRemote'){gs.state='ready';ghPull({manual:true})}
+  if(e.target.id==='ghTakeLocal'){gs.state='ready';ghPush({force:true})}
+});
 $('#ghModal').addEventListener('pointerdown',e=>{if(e.target.id==='ghModal')ghClose()});
-$('#ghModal').addEventListener('keydown',e=>{if(e.key==='Escape')ghClose();if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox])'))ghSave()});
-$('#ghRemember').addEventListener('change',ghSaveCfgQuiet);
+$('#ghModal').addEventListener('keydown',e=>{if(e.key==='Escape')ghClose();if(e.key==='Enter'&&e.target.matches('input.field'))$('#ghSave').click()});
+setTimeout(ghStart,0);
 
 /* ---------- map events ---------- */
 $('#hall').addEventListener('pointerdown',e=>{
